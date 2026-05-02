@@ -19,6 +19,10 @@ class RoomCustomerRepository @Inject constructor(
             .map { list -> list.map { it.toDomain() } }
     }
 
+    override suspend fun updateCustomer(customer: Customer) {
+        TODO("Not yet implemented")
+    }
+
     override suspend fun findCustomerByCode(customerCode: String): Customer? {
         return dao.findByCode(customerCode)?.toDomain()
     }

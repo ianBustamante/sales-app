@@ -8,13 +8,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.sales.domain.model.Product
 
-
 @Composable
 fun ListProduct(
     products: List<Product>,
-    //here we receive the action to delete the product
-    onDeleteProduct: (Product) -> Unit
-    ) {
+    onDeleteProduct: (Product) -> Unit,
+    onEditProduct: (Product) -> Unit // 🔥 NUEVO
+) {
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -30,10 +29,11 @@ fun ListProduct(
             items = products,
             key = { it.code }
         ) { product ->
-            ProductItem(product = product,
-                //here we send the action to delete to each card
-                onDeleteProduct = onDeleteProduct
-                )
+            ProductItem(
+                product = product,
+                onDeleteProduct = onDeleteProduct,
+                onEditProduct = onEditProduct // 🔥 NUEVO
+            )
         }
     }
 }

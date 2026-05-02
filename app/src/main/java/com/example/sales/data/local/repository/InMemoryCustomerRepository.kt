@@ -1,6 +1,6 @@
 package com.example.sales.data.local.repository
 
-import com.example.sales.data.respository.BaseInMemoryRepository
+import com.example.sales.data.repository.BaseInMemoryRepository
 import com.example.sales.domain.model.Customer
 import com.example.sales.domain.repository.CustomerRepository
 import javax.inject.Inject
@@ -36,4 +36,7 @@ class InMemoryCustomerRepository @Inject constructor()
 
     //this returns a lot of elements that's why we use flow instead of list
     override fun getCustomers(): Flow<List<Customer>> = observeAll()
+    override suspend fun updateCustomer(customer: Customer) {
+        TODO("Not yet implemented")
+    }
 }

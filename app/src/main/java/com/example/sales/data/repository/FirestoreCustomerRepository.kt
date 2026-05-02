@@ -1,4 +1,4 @@
-package com.example.sales.data.respository
+package com.example.sales.data.repository
 
 import com.example.sales.data.remote.CustomerFirebaseDataSource
 import com.example.sales.domain.model.Customer
@@ -12,6 +12,10 @@ class FirestoreCustomerRepository @Inject constructor(
 
     override fun getCustomers(): Flow<List<Customer>> {
         return firebaseDataSource.getCustomers()
+    }
+
+    override suspend fun updateCustomer(customer: Customer) {
+        TODO("Not yet implemented")
     }
 
     override suspend fun findCustomerByCode(customerCode: String): Customer? {

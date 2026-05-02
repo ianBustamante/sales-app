@@ -8,4 +8,5 @@ interface CustomerRepository {
     suspend fun deleteCustomer(customerCode: String)
     suspend fun findCustomerByCode(customerCode: String): Customer?
     fun getCustomers(): Flow<List<Customer>>
+    suspend fun updateCustomer(customer: Customer)
 }

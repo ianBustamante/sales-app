@@ -10,8 +10,7 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 
 interface ProductApiService {
-    @GET("products/") // 👈 Nota la diagonal al final para que coincida con tu Web Service
-    suspend fun getProducts(): ApiResponse<List<ProductDto>>
+    @GET("products/")    suspend fun getProducts(): ApiResponse<List<ProductDto>>
 
     @GET("products/{code}")
     suspend fun findProductByCode(
@@ -25,12 +24,12 @@ interface ProductApiService {
 
     @PUT("products/{code}")
     suspend fun updateProduct(
-        @Path("code") code: String, // 👈 Te faltaba el @Path aquí para actualizar
+        @Path("code") code: String,
         @Body product: ProductDto
     ): ApiResponse<ProductDto>
 
     @DELETE("products/{code}")
     suspend fun deleteProduct(
         @Path("code") code: String
-    ): ApiResponse<ProductDto> // O Unit si tu servidor no devuelve nada al borrar
+    ): ApiResponse<ProductDto>
 }

@@ -1,5 +1,6 @@
 package com.example.sales.presentation.customer.list
 
+import ListCustomer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import com.example.sales.domain.model.Customer
 @Composable
 fun ListCustomerScreen(
     onAddCustomer: () -> Unit,
+    onEditCustomer: (String) -> Unit,
     onGoToProducts: () -> Unit,
     viewModel: ListCustomerViewModel = hiltViewModel()
 ) {
@@ -92,10 +94,13 @@ fun ListCustomerScreen(
                 else -> {
                     ListCustomer(
                         customers = uiState.customers,
+
                         // here we save the customer and show a confirmation before deleting
                         onDeleteCustomer = { customer ->
                             customerToDelete = customer
-                        }
+
+                        },
+                        onEditCustomer = onEditCustomer
                     )
                 }
             }

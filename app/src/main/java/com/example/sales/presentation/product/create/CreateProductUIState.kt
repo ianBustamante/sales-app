@@ -7,5 +7,7 @@ data class CreateProductUIState (
     val price : String = "" ,
     val stock : String = "",
     val taxable: Boolean = true,
-    val isLoading: Boolean = false
-    )
+    val isLoading: Boolean = false,
+
+    val isEditing: Boolean = false
+)

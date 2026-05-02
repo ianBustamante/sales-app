@@ -24,6 +24,7 @@ import com.example.sales.domain.model.Product
 fun ListProductScreen(
     onAddProduct: () -> Unit,
     onGoToCustomers: () -> Unit,
+    onEditProduct: (String) -> Unit, // 🔥 NUEVO
     viewModel: ListProductViewModel = hiltViewModel()
 ) {
 
@@ -44,33 +45,23 @@ fun ListProductScreen(
                 }
 
                 FloatingActionButton(
-                    onClick = onAddProduct,
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
+                    onClick = onAddProduct
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = "Agregar producto"
-                    )
+                    Icon(Icons.Default.Add, contentDescription = null)
                 }
             }
         }
-
     ) { paddingValues ->
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(top = 20.dp)
         ) {
+
             when {
                 uiState.isLoading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator()
-                    }
+                    CircularProgressIndicator()
                 }
 
                 uiState.products.isEmpty() -> {
@@ -80,49 +71,34 @@ fun ListProductScreen(
                 else -> {
                     ListProduct(
                         products = uiState.products,
-                        //here we send to ViewModel the application to delete the product before we validate the elimination
-                        //onDeleteProduct = { product ->
-                        //    viewModel.deleteProduct(product)
-                        //}
                         onDeleteProduct = { product ->
-                            //here we save the product and we show a confirmation to delete, this is an after
                             productToDelete = product
+                        },
+                        onEditProduct = { product ->
+                            onEditProduct(product.code) // 🔥 CLAVE
                         }
                     )
                 }
             }
         }
 
-        //here we show the confirmation before we delete the product
         productToDelete?.let { product ->
             AlertDialog(
-                onDismissRequest = {
-                    productToDelete = null
-                },
-                title = {
-                    Text("Confirmar eliminación")
-                },
-                text = {
-                    Text("¿Seguro que deseas eliminar el producto ${product.description}?")
-                },
+                onDismissRequest = { productToDelete = null },
+                title = { Text("Confirmar eliminación") },
+                text = { Text("Eliminar ${product.description}?") },
                 confirmButton = {
                     TextButton(
                         onClick = {
                             viewModel.deleteProduct(product)
                             productToDelete = null
                         }
-                    ) {
-                        Text("Eliminar")
-                    }
+                    ) { Text("Eliminar") }
                 },
                 dismissButton = {
                     TextButton(
-                        onClick = {
-                            productToDelete = null
-                        }
-                    ) {
-                        Text("Cancelar")
-                    }
+                        onClick = { productToDelete = null }
+                    ) { Text("Cancelar") }
                 }
             )
         }

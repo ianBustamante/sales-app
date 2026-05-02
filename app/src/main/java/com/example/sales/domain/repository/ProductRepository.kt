@@ -9,4 +9,5 @@ interface ProductRepository {
     suspend fun deleteProduct(productCode: String)
     suspend fun findProductByCode(productCode: String): Product?
     fun getProducts(): Flow<List<Product>>
+    suspend fun updateProduct(product: Product)
 }

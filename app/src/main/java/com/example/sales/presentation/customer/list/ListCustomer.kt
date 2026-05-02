@@ -1,5 +1,3 @@
-package com.example.sales.presentation.customer.list
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,32 +7,28 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.sales.domain.model.Customer
-
+import com.example.sales.presentation.customer.list.CustomerItem
 
 @Composable
 fun ListCustomer(
     customers: List<Customer>,
-    //here we receive the action to delete the Customer
-    onDeleteCustomer: (Customer) -> Unit
+    onDeleteCustomer: (Customer) -> Unit,
+    onEditCustomer: (String) -> Unit // 👈 Recibimos la función de edición
 ) {
-
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(
-            start = 16.dp,
-            end = 16.dp,
-            top = 16.dp,
-            bottom = 80.dp
-        ),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        items(
-            items = customers,
-            key = { it.code }
-        ) { customer ->
-            CustomerItem(customer = customer,
-                //here we send the action to delete to each card
-                onDeleteCustomer = onDeleteCustomer
+        items(customers) { customer ->
+            CustomerItem(
+                customer = customer,
+                onDeleteCustomer = onDeleteCustomer,
+                onEditCustomer = {
+                    // Cuando se pulsa editar en el item,
+                    // mandamos el código del cliente hacia arriba
+                    onEditCustomer(customer.code)
+                }
             )
         }
     }

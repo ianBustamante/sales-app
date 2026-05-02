@@ -4,7 +4,9 @@ import com.example.sales.data.remote.api.ProductApiService
 import com.example.sales.data.remote.dto.ApiResponse
 import com.example.sales.data.remote.dto.ProductDto
 import javax.inject.Inject
-
+import retrofit2.http.PUT
+import retrofit2.http.Path
+import retrofit2.http.Body
 // Esta clase toma tu API de Retrofit y hace el trabajo real
 class ProductRemoteDataSourceImpl @Inject constructor(
     private val apiService: ProductApiService
@@ -25,4 +27,11 @@ class ProductRemoteDataSourceImpl @Inject constructor(
     override suspend fun deleteProduct(code: String): ApiResponse<ProductDto> {
         return apiService.deleteProduct(code)
     }
+    override suspend fun updateProduct(
+        code: String,
+        product: ProductDto
+    ): ApiResponse<ProductDto> {
+        return apiService.updateProduct(code, product)
+    }
 }
+

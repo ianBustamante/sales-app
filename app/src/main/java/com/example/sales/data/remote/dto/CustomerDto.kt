@@ -1,7 +1,7 @@
 package com.example.sales.data.remote.dto
 
-data class CustomerDto (
-    val id: String,
+data class CustomerDto(
+    val code: String,
     val name: String,
-    val email: String,
+    val email: String
 )

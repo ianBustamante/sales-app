@@ -13,19 +13,22 @@ class CustomerRemoteDataSourceImpl @Inject constructor(
         return apiService.getCustomers()
     }
 
-    override suspend fun findCustomerById(id: String): ApiResponse<CustomerDto> {
-        return apiService.findCustomerById(id)
+    override suspend fun findCustomerByCode(code: String): ApiResponse<CustomerDto> {
+        return apiService.findCustomerByCode(code)
     }
 
     override suspend fun saveCustomer(customer: CustomerDto): ApiResponse<CustomerDto> {
         return apiService.saveCustomer(customer)
     }
 
-    override suspend fun updateCustomer(id: String, customer: CustomerDto): ApiResponse<CustomerDto> {
-        return apiService.updateCustomer(id, customer)
+    override suspend fun updateCustomer(
+        code: String,
+        customer: CustomerDto
+    ): ApiResponse<CustomerDto> {
+        return apiService.updateCustomer(code, customer)
     }
 
-    override suspend fun deleteCustomer(id: String): ApiResponse<CustomerDto> {
-        return apiService.deleteCustomer(id)
+    override suspend fun deleteCustomer(code: String): ApiResponse<CustomerDto> {
+        return apiService.deleteCustomer(code)
     }
 }

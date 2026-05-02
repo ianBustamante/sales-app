@@ -1,4 +1,4 @@
-package com.example.sales.data.respository
+package com.example.sales.data.repository
 
 import kotlinx.coroutines.flow.Flow
 
